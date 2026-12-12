@@ -48,7 +48,6 @@ tool.
 |---|---|---|
 | [maki](https://github.com/octofhir/maki) | FHIR Shorthand toolchain: SUSHI-compatible build, GoFSH, linter and formatter. | — |
 | [inkgen](https://github.com/octofhir/inkgen) | Generates TypeScript (with Zod schemas and profile classes) or Rust code from FHIR packages. | — |
-| [vscode-extension](https://github.com/octofhir/vscode-extension) | FHIRPath in VS Code: highlighting, live validation, completion and a playground, running fhirpath-rs as WebAssembly. | — |
 | [banshee](https://github.com/octofhir/banshee) | PostgreSQL parser, formatter, linter and language server. It powers the server's SQL console. | [![crates.io](https://img.shields.io/crates/v/banshee.svg)](https://crates.io/crates/banshee) |
 | [otter](https://github.com/octofhir/otter) | Embeddable TypeScript/JavaScript runtime on its own bytecode VM. | [![crates.io](https://img.shields.io/crates/v/otter-runtime.svg)](https://crates.io/crates/otter-runtime) |
 
