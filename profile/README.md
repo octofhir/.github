@@ -1,83 +1,94 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/octofhir/.github/main/profile/banner.png" alt="OctoFHIR: FHIR infrastructure, open source and in Rust" width="100%">
+  <img src="https://raw.githubusercontent.com/octofhir/.github/main/profile/banner.png" alt="OctoFHIR" width="100%">
 </p>
 
 <p align="center">
   <a href="https://octofhir.com/try/"><b>Browser playground</b></a> ·
-  <a href="https://octofhir.com/">All projects</a> ·
+  <a href="https://github.com/octofhir/niten#quick-start">Niten profile editor</a> ·
   <a href="https://octofhir.github.io/server-rs/getting-started/">Run the server</a> ·
-  <a href="https://fhir.octofhir.com/ui/">Demo console</a>
+  <a href="https://fhir.octofhir.com/ui/">Server demo</a> ·
+  <a href="#project-directory">All projects</a>
 </p>
 
-**OctoFHIR builds open-source FHIR tools in Rust.** Run the PostgreSQL-backed server,
-embed one engine in your application or use the WebAssembly modules in a browser.
+**OctoFHIR builds open-source tools for working with FHIR data.** Design profiles,
+validate resources, query a PostgreSQL-backed FHIR server or embed individual
+engines in Rust and JavaScript applications.
 
-## Try it now
+## Start with a task
 
-Edit a synthetic example and run it locally in the browser. Each example includes
-JavaScript you can copy into your project.
+Edit a synthetic example in the browser, then copy the JavaScript into your application.
 
-[Query a patient with FHIRPath](https://octofhir.com/try/#fhirpath) ·
-[Validate FHIR R4 JSON](https://octofhir.com/try/#validate) ·
+[Query a Patient with FHIRPath](https://octofhir.com/try/#fhirpath) ·
+[Validate R4 JSON](https://octofhir.com/try/#validate) ·
 [Build a SQL on FHIR view](https://octofhir.com/try/#view) ·
 [Convert UCUM units](https://octofhir.com/try/#units)
 
 | I want to | Start here |
 | --- | --- |
-| Give a coding agent an implementation guide | [Configure FHIR Toolbox over MCP](https://github.com/octofhir/fhir-toolbox#readme) |
-| Check a package upgrade before merging | [Review a US Core diff](https://github.com/octofhir/fhir-diff/blob/main/reports/us-core-6.1.0-to-9.0.0.md) or [add a CI check](https://github.com/octofhir/fhir-diff#github-actions) |
-| Test what a FHIR server declares in its CapabilityStatement | [Run capcheck](https://github.com/octofhir/capcheck#readme) |
+| Derive a profile from an implementation guide | [Browse installed packages in Niten](https://github.com/octofhir/niten/blob/main/docs/authoring.md#installed-packages) |
+| Give a coding agent access to an implementation guide | [Configure FHIR Toolbox over MCP](https://github.com/octofhir/fhir-toolbox#readme) |
+| Review a package upgrade | [Compare two US Core releases](https://github.com/octofhir/fhir-diff/blob/main/reports/us-core-6.1.0-to-9.0.0.md) or [add a CI check](https://github.com/octofhir/fhir-diff#github-actions) |
+| Test the capabilities a FHIR server advertises | [Run capcheck](https://github.com/octofhir/capcheck#readme) |
 | Add PostgreSQL linting or completion to an editor | [Explore the Banshee crates](https://github.com/octofhir/banshee#readme) |
-| Use units in a sensor or data pipeline | [Start with the UCUM Rust API or CLI](https://github.com/octofhir/ucum-rs#readme) |
+| Convert measurements in a sensor or data pipeline | [Use the UCUM Rust API or CLI](https://github.com/octofhir/ucum-rs#readme) |
 
-## Projects
+### Fix a failing Observation in Niten
 
-### Server
+1. [Start Niten locally](https://github.com/octofhir/niten#quick-start) and select R4. Export your workspace first if it contains work you want to keep. Importing a workspace replaces the current project.
+2. [Load the DeviceReading example](https://github.com/octofhir/niten#try-the-demo) and select **Validate**. Example 2 passes the base Observation check but fails the profile's required binding on `Observation.code`.
+3. In **Examples → Edit JSON examples**, change `legacy` to `power` in example 2 and validate again. The binding error clears. Compare the FHIRPath error in example 3 with the warning in example 4.
 
-| Project | What it does | Crate |
-|---|---|---|
-| [server-rs](https://github.com/octofhir/server-rs) | FHIR R4–R6 server on PostgreSQL. Explore REST, SQL, GraphQL, FHIRPath and CQL in the web console. | — |
+The [sample workspace](https://github.com/octofhir/niten/blob/main/examples/device-reading.json) includes its terminology.
+To run the same checks offline in CI, use [`check-project`](https://github.com/octofhir/niten/blob/main/docs/agents.md#check-a-complete-workspace).
 
-### Languages & engines
+## Project directory
 
-| Project | What it does | Crate |
-|---|---|---|
+[Profiles and packages](#profiles-and-packages) · [Query and mapping engines](#query-and-mapping-engines) ·
+[Server and integration](#server-and-integration) · [Developer tools](#developer-tools) ·
+[Test reports](#test-reports)
+
+### Profiles and packages
+
+| Project | What it does | Package |
+| --- | --- | --- |
+| [Niten](https://github.com/octofhir/niten) | Edit profiles locally, compare examples with the parent profile and export FHIR Shorthand or StructureDefinition JSON. [CLI and MCP guide](https://github.com/octofhir/niten/blob/main/docs/agents.md) | — |
+| [fhirschema-rs](https://github.com/octofhir/fhirschema-rs) | Compile StructureDefinitions and validate FHIR R4–R6 resources against profiles. | [![crates.io](https://img.shields.io/crates/v/octofhir-fhirschema.svg)](https://crates.io/crates/octofhir-fhirschema) |
+| [canonical-manager-rs](https://github.com/octofhir/canonical-manager-rs) | Install implementation guide packages and resolve canonical resources from Rust or the CLI. | [![crates.io](https://img.shields.io/crates/v/octofhir-canonical-manager.svg)](https://crates.io/crates/octofhir-canonical-manager) |
+| [fhir-toolbox](https://github.com/octofhir/fhir-toolbox) | Load FHIR packages, inspect profiles and validate resources over MCP or in Rust. | [crates.io](https://crates.io/crates/fhir-toolbox) |
+| [fhir-diff](https://github.com/octofhir/fhir-diff) | Classify breaking profile changes and export CI findings as SARIF. | [crates.io](https://crates.io/crates/fhir-diff) |
+| [maki](https://github.com/octofhir/maki) | Build, lint and format FHIR Shorthand projects. | — |
+| [inkgen](https://github.com/octofhir/inkgen) | Generate TypeScript or Rust code from FHIR packages. | — |
+
+### Query and mapping engines
+
+| Project | What it does | Package |
+| --- | --- | --- |
 | [fhirpath-rs](https://github.com/octofhir/fhirpath-rs) | Evaluate expressions, analyze their types or explore resources in the REPL. | [![crates.io](https://img.shields.io/crates/v/octofhir-fhirpath.svg)](https://crates.io/crates/octofhir-fhirpath) |
 | [sof](https://github.com/octofhir/sof) | Run ViewDefinitions in memory or compile them to PostgreSQL or DuckDB SQL. | [![crates.io](https://img.shields.io/crates/v/octofhir-sof.svg)](https://crates.io/crates/octofhir-sof) |
 | [cql-rs](https://github.com/octofhir/cql-rs) | Parse CQL, translate it to ELM and evaluate expressions with the library or CLI. | [![crates.io](https://img.shields.io/crates/v/octofhir-cql.svg)](https://crates.io/crates/octofhir-cql) |
 | [fml-rs](https://github.com/octofhir/fml-rs) | Parse, format, check and execute FHIR mappings with the `fml` command. | — |
 | [ucum-rs](https://github.com/octofhir/ucum-rs) | Check dimensions and convert measurements. Supports `no_std` with `alloc` and WebAssembly. FHIR Quantity integration is optional. | [![crates.io](https://img.shields.io/crates/v/octofhir-ucum.svg)](https://crates.io/crates/octofhir-ucum) |
 
-### Integration
+### Server and integration
 
-| Project | What it does |
-| --- | --- |
-| [wasm](https://github.com/octofhir/wasm) | Run FHIRPath, validation, SQL on FHIR, FML and UCUM from JavaScript. [npm packages](https://www.npmjs.com/package/@octofhir/wasm) |
-| [ccda-fhir](https://github.com/octofhir/ccda-fhir) | Map between C-CDA documents and FHIR R4 using FML. |
-| [hl7v2](https://github.com/octofhir/hl7v2) | Parse and edit ER7 messages, receive MLLP streams and generate acknowledgements. Early development. |
-
-### Data & terminology
-
-| Project | What it does | Crate |
-|---|---|---|
-| [fhirschema-rs](https://github.com/octofhir/fhirschema-rs) | Compile StructureDefinitions and validate FHIR R4–R6 resources against profiles. | [![crates.io](https://img.shields.io/crates/v/octofhir-fhirschema.svg)](https://crates.io/crates/octofhir-fhirschema) |
-| [canonical-manager-rs](https://github.com/octofhir/canonical-manager-rs) | FHIR package manager: installs IG packages, then resolves and searches canonical resources. Library and CLI. | [![crates.io](https://img.shields.io/crates/v/octofhir-canonical-manager.svg)](https://crates.io/crates/octofhir-canonical-manager) |
-| [fhir-model-rs](https://github.com/octofhir/fhir-model-rs) | Shared FHIR model, terminology and server traits (`ModelProvider`) used across the OctoFHIR crates. | [![crates.io](https://img.shields.io/crates/v/octofhir-fhir-model.svg)](https://crates.io/crates/octofhir-fhir-model) |
+| Project | What it does | Package |
+| --- | --- | --- |
+| [server-rs](https://github.com/octofhir/server-rs) | FHIR R4–R6 server on PostgreSQL. Explore REST, SQL, GraphQL, FHIRPath and CQL in the web console. | — |
 | [term-squid](https://github.com/octofhir/term-squid) | Prototype terminology server for `$lookup`, `$expand`, `$validate-code` and `$translate`. | — |
+| [fhir-model-rs](https://github.com/octofhir/fhir-model-rs) | Implement model, terminology and server providers shared by OctoFHIR crates. | [![crates.io](https://img.shields.io/crates/v/octofhir-fhir-model.svg)](https://crates.io/crates/octofhir-fhir-model) |
+| [wasm](https://github.com/octofhir/wasm) | Run FHIRPath, validation, SQL on FHIR, FML and UCUM from JavaScript. | [npm](https://www.npmjs.com/package/@octofhir/wasm) |
+| [ccda-fhir](https://github.com/octofhir/ccda-fhir) | Map between C-CDA documents and FHIR R4 using FML. | — |
+| [hl7v2](https://github.com/octofhir/hl7v2) | Parse and edit ER7 messages, receive MLLP streams and generate acknowledgements. Early development. | — |
 
-### Tooling
+### Developer tools
 
-| Project | What it does | Crate |
-|---|---|---|
-| [fhir-toolbox](https://github.com/octofhir/fhir-toolbox) | Load FHIR packages, inspect profiles and validate resources over MCP or in Rust. | [crates.io](https://crates.io/crates/fhir-toolbox) |
-| [fhir-diff](https://github.com/octofhir/fhir-diff) | Classify breaking profile changes and export CI findings as SARIF. | [crates.io](https://crates.io/crates/fhir-diff) |
+| Project | What it does | Package |
+| --- | --- | --- |
 | [capcheck](https://github.com/octofhir/capcheck) | Verify advertised server capabilities. | [crates.io](https://crates.io/crates/capcheck) |
-| [maki](https://github.com/octofhir/maki) | Build, lint and format FHIR Shorthand projects. | — |
-| [inkgen](https://github.com/octofhir/inkgen) | Generates TypeScript (with Zod schemas and profile classes) or Rust code from FHIR packages. | — |
 | [banshee](https://github.com/octofhir/banshee) | PostgreSQL parsing, migration checks, formatting and language services. Powers the SQL console. | [![crates.io](https://img.shields.io/crates/v/banshee.svg)](https://crates.io/crates/banshee) |
 | [otter](https://github.com/octofhir/otter) | Embeddable TypeScript/JavaScript runtime on its own bytecode VM. | [![crates.io](https://img.shields.io/crates/v/otter-runtime.svg)](https://crates.io/crates/otter-runtime) |
 
-## Check the results
+## Test reports
 
 - [FHIRPath R5](https://github.com/octofhir/fhirpath-rs/blob/main/TEST_COVERAGE_OFFICIAL_R5.md) and
   [R6](https://github.com/octofhir/fhirpath-rs/blob/main/TEST_COVERAGE_OFFICIAL_R6.md) include the
@@ -90,13 +101,10 @@ JavaScript you can copy into your project.
   [CQL](https://github.com/octofhir/cql-rs#readme) and
   [UCUM](https://github.com/octofhir/ucum-rs#readme) document their respective suites.
 
-## Links
+## Documentation and community
 
-- [Server documentation](https://octofhir.github.io/server-rs/) ·
-  [Getting started](https://octofhir.github.io/server-rs/getting-started/)
-- [SQL on FHIR docs](https://octofhir.github.io/sof) · [banshee docs](https://octofhir.github.io/banshee/)
-- [Documentation index for agents](https://octofhir.com/llms.txt)
-- [HL7 FHIR](https://hl7.org/fhir/)
-- [Support our work](https://boosty.to/octoshikari)
+- [OctoFHIR website](https://octofhir.com/) · [Documentation index for agents](https://octofhir.com/llms.txt)
+- [Server documentation](https://octofhir.github.io/server-rs/) · [SQL on FHIR](https://octofhir.github.io/sof/) · [Banshee](https://octofhir.github.io/banshee/)
+- [HL7 FHIR specification](https://hl7.org/fhir/) · [Project support](https://boosty.to/octoshikari)
 
-Issues and pull requests are welcome in any of the repositories above.
+For questions, bug reports or contributions, open an issue or pull request in the relevant repository. Include the FHIR release and a small synthetic example when reporting a validation problem.
