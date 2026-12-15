@@ -1,0 +1,36 @@
+name: R4 Patient example
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/patient-r4/**'
+      - '.github/workflows/patient-r4.yml'
+  pull_request:
+    paths:
+      - 'examples/patient-r4/**'
+      - '.github/workflows/patient-r4.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: [22, 24]
+    defaults:
+      run:
+        working-directory: examples/patient-r4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test

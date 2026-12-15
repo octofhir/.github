@@ -1,1 +1,11 @@
-{"name":"octofhir-patient-r4-example","private":true,"type":"module","scripts":{"test":"node patient.mjs"},"dependencies":{"@octofhir/wasm-r4":"0.1.3"}}
+{
+  "name": "octofhir-patient-r4-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node patient.mjs"
+  },
+  "dependencies": {
+    "@octofhir/wasm-r4": "0.1.3"
+  }
+}
