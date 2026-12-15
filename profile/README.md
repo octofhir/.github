@@ -25,6 +25,7 @@ Edit a synthetic example in the browser, then copy the JavaScript into your appl
 
 | I want to | Start here |
 | --- | --- |
+| Use FHIR from Node.js | [Validate an R4 Patient, query it with FHIRPath and produce a SQL on FHIR row](https://github.com/octofhir/.github/tree/main/examples/patient-r4) |
 | Derive a profile from an implementation guide | [Browse installed packages in Niten](https://github.com/octofhir/niten/blob/main/docs/authoring.md#installed-packages) |
 | Install an IG and resolve a canonical URL | [Use the Canonical Manager CLI](https://github.com/octofhir/canonical-manager-rs#cli-usage) |
 | Validate a resource offline in Rust | [Check a Patient](https://github.com/octofhir/fhirschema-rs/blob/main/octofhir-fhirschema/README.md#check-a-resource) or [apply a local profile](https://github.com/octofhir/fhirschema-rs/blob/main/octofhir-fhirschema/README.md#apply-a-local-profile) |
