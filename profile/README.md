@@ -7,7 +7,7 @@
   <a href="https://github.com/octofhir/niten#quick-start">Niten profile editor</a> ·
   <a href="https://octofhir.github.io/server-rs/getting-started/">Run the server</a> ·
   <a href="https://fhir.octofhir.com/ui/">Server demo</a> ·
-  <a href="#project-directory">All projects</a>
+  <a href="#project-directory">Project directory</a>
 </p>
 
 **OctoFHIR builds open-source tools for working with FHIR data.** Design profiles,
@@ -26,6 +26,9 @@ Edit a synthetic example in the browser, then copy the JavaScript into your appl
 | I want to | Start here |
 | --- | --- |
 | Derive a profile from an implementation guide | [Browse installed packages in Niten](https://github.com/octofhir/niten/blob/main/docs/authoring.md#installed-packages) |
+| Install an IG and resolve a canonical URL | [Use the Canonical Manager CLI](https://github.com/octofhir/canonical-manager-rs#cli-usage) |
+| Validate a resource offline in Rust | [Check a Patient](https://github.com/octofhir/fhirschema-rs/blob/main/octofhir-fhirschema/README.md#check-a-resource) or [apply a local profile](https://github.com/octofhir/fhirschema-rs/blob/main/octofhir-fhirschema/README.md#apply-a-local-profile) |
+| Map codes and translate displays | [Edit a ConceptMap in Niten](https://github.com/octofhir/niten/blob/main/docs/authoring.md#map-codes-and-localize-displays) with the [R5 example](https://github.com/octofhir/niten/blob/main/examples/visit-mapping.json) |
 | Give a coding agent access to an implementation guide | [Configure FHIR Toolbox over MCP](https://github.com/octofhir/fhir-toolbox#readme) |
 | Review a package upgrade | [Compare two US Core releases](https://github.com/octofhir/fhir-diff/blob/main/reports/us-core-6.1.0-to-9.0.0.md) or [add a CI check](https://github.com/octofhir/fhir-diff#github-actions) |
 | Test the capabilities a FHIR server advertises | [Run capcheck](https://github.com/octofhir/capcheck#readme) |
@@ -51,7 +54,7 @@ To run the same checks offline in CI, use [`check-project`](https://github.com/o
 
 | Project | What it does | Package |
 | --- | --- | --- |
-| [Niten](https://github.com/octofhir/niten) | Edit profiles locally, compare examples with the parent profile and export FHIR Shorthand or StructureDefinition JSON. [CLI and MCP guide](https://github.com/octofhir/niten/blob/main/docs/agents.md) | — |
+| [Niten](https://github.com/octofhir/niten) | Edit profiles locally, compare examples with the parent profile and export FHIR Shorthand or StructureDefinition JSON. [Build an IG package](https://github.com/octofhir/niten/blob/main/docs/authoring.md#build-ig-package) · [CLI and MCP guide](https://github.com/octofhir/niten/blob/main/docs/agents.md) | — |
 | [fhirschema-rs](https://github.com/octofhir/fhirschema-rs) | Compile StructureDefinitions and validate FHIR R4–R6 resources against profiles. | [![crates.io](https://img.shields.io/crates/v/octofhir-fhirschema.svg)](https://crates.io/crates/octofhir-fhirschema) |
 | [canonical-manager-rs](https://github.com/octofhir/canonical-manager-rs) | Install implementation guide packages and resolve canonical resources from Rust or the CLI. | [![crates.io](https://img.shields.io/crates/v/octofhir-canonical-manager.svg)](https://crates.io/crates/octofhir-canonical-manager) |
 | [fhir-toolbox](https://github.com/octofhir/fhir-toolbox) | Load FHIR packages, inspect profiles and validate resources over MCP or in Rust. | [crates.io](https://crates.io/crates/fhir-toolbox) |
@@ -86,6 +89,7 @@ To run the same checks offline in CI, use [`check-project`](https://github.com/o
 | --- | --- | --- |
 | [capcheck](https://github.com/octofhir/capcheck) | Verify advertised server capabilities. | [crates.io](https://crates.io/crates/capcheck) |
 | [banshee](https://github.com/octofhir/banshee) | PostgreSQL parsing, migration checks, formatting and language services. Powers the SQL console. | [![crates.io](https://img.shields.io/crates/v/banshee.svg)](https://crates.io/crates/banshee) |
+| [Parenox](https://github.com/octofhir/parenox) | Check Clojure code and navigate namespaces with the CLI and language server. | [Preview for macOS ARM64 and Linux x86-64](https://github.com/octofhir/parenox/releases/tag/main-preview) |
 | [otter](https://github.com/octofhir/otter) | Embeddable TypeScript/JavaScript runtime on its own bytecode VM. | [![crates.io](https://img.shields.io/crates/v/otter-runtime.svg)](https://crates.io/crates/otter-runtime) |
 
 ## Test reports
