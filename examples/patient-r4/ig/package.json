@@ -1,0 +1,11 @@
+{
+  "name": "example.patient",
+  "version": "1.0.0",
+  "type": "fhir.ig",
+  "fhirVersions": [
+    "4.0.1"
+  ],
+  "dependencies": {
+    "hl7.fhir.r4.core": "4.0.1"
+  }
+}

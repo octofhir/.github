@@ -34,3 +34,39 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
+
+  cli:
+    name: Validate the R4 Patient with the released CLI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: examples/patient-r4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: octofhir/fhir-toolbox@1310550a3885697e26d0be13432d2cf7f010b185 # cli-v0.1.0
+        with:
+          version: '0.1.0'
+          # octofhir-x86_64-unknown-linux-gnu.tar.gz
+          sha256: '474c6dfa476adb3f40db32fa1a551ed9f233fa3e679e2ed40461dfa18cdb06df'
+      - name: Check base R4, the local profile and the first given name
+        shell: bash
+        run: |
+          set -euo pipefail
+          profile=https://example.org/StructureDefinition/PatientWithBirthDate
+          octofhir --offline validate patient.json --fhir r4
+          octofhir --offline validate patient.json --package ./ig --ig-profile "$profile"
+          octofhir --offline path 'name.given.first()' patient.json --format json |
+            jq -e '.results[0].result == ["Ada"]'
+
+          # Prove that the profile is active. Only a validation failure is expected.
+          jq 'del(.birthDate)' patient.json > "$RUNNER_TEMP/missing.json"
+          status=0
+          octofhir --offline validate "$RUNNER_TEMP/missing.json" \
+            --package ./ig --ig-profile "$profile" --format json \
+            > "$RUNNER_TEMP/result.json" || status=$?
+          test "$status" -eq 1
+          jq -e '.results[0].diagnostics | any(.code == "FS1011" and (.message | contains("birthDate")))' \
+            "$RUNNER_TEMP/result.json"

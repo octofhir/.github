@@ -6,6 +6,6 @@
     "test": "node patient.mjs"
   },
   "dependencies": {
-    "@octofhir/wasm-r4": "0.1.3"
+    "@octofhir/wasm-r4": "0.1.5"
   }
 }

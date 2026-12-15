@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://octofhir.com/try/"><b>Browser playground</b></a> ·
+  <a href="https://github.com/octofhir/fhir-toolbox/tree/main/cli">CLI</a> ·
   <a href="https://github.com/octofhir/niten#quick-start">Niten profile editor</a> ·
   <a href="https://octofhir.github.io/server-rs/getting-started/">Run the server</a> ·
   <a href="https://fhir.octofhir.com/ui/">Server demo</a> ·
@@ -13,6 +14,21 @@
 **OctoFHIR builds open-source tools for working with FHIR data.** Design profiles,
 validate resources, query a PostgreSQL-backed FHIR server or embed individual
 engines in Rust and JavaScript applications.
+
+## Check your first Patient
+
+Install the [OctoFHIR CLI](https://github.com/octofhir/fhir-toolbox/tree/main/cli)
+with Homebrew on macOS or Linux, or download a [native archive for Windows, macOS or Linux](https://github.com/octofhir/fhir-toolbox/releases/tag/cli-v0.1.0).
+After installation, the following check runs locally against the built-in R4 definitions.
+
+```sh
+brew install octofhir/tap/octofhir
+printf '%s\n' '{"resourceType":"Patient","name":[{"given":["Ada"]}]}' | octofhir --offline validate -
+```
+
+[Try the full Patient walkthrough](https://github.com/octofhir/.github/tree/main/examples/patient-r4).
+See why a resource can pass base R4 and fail a local profile, extract a name with
+FHIRPath, or run the same check in [GitHub Actions](https://github.com/octofhir/.github/blob/main/.github/workflows/patient-r4.yml).
 
 ## Start with a task
 
@@ -25,12 +41,13 @@ Edit a synthetic example in the browser, then copy the JavaScript into your appl
 
 | I want to | Start here |
 | --- | --- |
+| Embed a single Rust engine | [FHIRPath](https://github.com/octofhir/fhirpath-rs#library) · [SQL on FHIR](https://github.com/octofhir/sof#library) · [UCUM](https://github.com/octofhir/ucum-rs#readme) |
 | Use FHIR from Node.js | [Validate an R4 Patient, query it with FHIRPath and produce a SQL on FHIR row](https://github.com/octofhir/.github/tree/main/examples/patient-r4) |
 | Derive a profile from an implementation guide | [Browse installed packages in Niten](https://github.com/octofhir/niten/blob/main/docs/authoring.md#installed-packages) |
 | Install an IG and resolve a canonical URL | [Use the Canonical Manager CLI](https://github.com/octofhir/canonical-manager-rs#cli-usage) |
 | Validate a resource offline in Rust | [Check a Patient](https://github.com/octofhir/fhirschema-rs/blob/main/octofhir-fhirschema/README.md#check-a-resource) or [apply a local profile](https://github.com/octofhir/fhirschema-rs/blob/main/octofhir-fhirschema/README.md#apply-a-local-profile) |
 | Map codes and translate displays | [Edit a ConceptMap in Niten](https://github.com/octofhir/niten/blob/main/docs/authoring.md#map-codes-and-localize-displays) with the [R5 example](https://github.com/octofhir/niten/blob/main/examples/visit-mapping.json) |
-| Give a coding agent access to an implementation guide | [Configure FHIR Toolbox over MCP](https://github.com/octofhir/fhir-toolbox#readme) |
+| Give a coding agent access to an implementation guide | [Connect a local guide over MCP](https://github.com/octofhir/.github/tree/main/examples/patient-r4#connect-an-mcp-client) |
 | Review a package upgrade | [Compare two US Core releases](https://github.com/octofhir/fhir-diff/blob/main/reports/us-core-6.1.0-to-9.0.0.md) or [add a CI check](https://github.com/octofhir/fhir-diff#github-actions) |
 | Test the capabilities a FHIR server advertises | [Run capcheck](https://github.com/octofhir/capcheck#readme) |
 | Add PostgreSQL linting or completion to an editor | [Explore the Banshee crates](https://github.com/octofhir/banshee#readme) |
@@ -58,7 +75,7 @@ To run the same checks offline in CI, use [`check-project`](https://github.com/o
 | [Niten](https://github.com/octofhir/niten) | Edit profiles locally, compare examples with the parent profile and export FHIR Shorthand or StructureDefinition JSON. [Build an IG package](https://github.com/octofhir/niten/blob/main/docs/authoring.md#build-ig-package) · [CLI and MCP guide](https://github.com/octofhir/niten/blob/main/docs/agents.md) | — |
 | [fhirschema-rs](https://github.com/octofhir/fhirschema-rs) | Compile StructureDefinitions and validate FHIR R4–R6 resources against profiles. | [![crates.io](https://img.shields.io/crates/v/octofhir-fhirschema.svg)](https://crates.io/crates/octofhir-fhirschema) |
 | [canonical-manager-rs](https://github.com/octofhir/canonical-manager-rs) | Install implementation guide packages and resolve canonical resources from Rust or the CLI. | [![crates.io](https://img.shields.io/crates/v/octofhir-canonical-manager.svg)](https://crates.io/crates/octofhir-canonical-manager) |
-| [fhir-toolbox](https://github.com/octofhir/fhir-toolbox) | Load FHIR packages, inspect profiles and validate resources over MCP or in Rust. | [crates.io](https://crates.io/crates/fhir-toolbox) |
+| [fhir-toolbox](https://github.com/octofhir/fhir-toolbox) | Run the [OctoFHIR CLI](https://github.com/octofhir/fhir-toolbox/tree/main/cli), connect an MCP client or embed FHIR tools in Rust. | [crates.io](https://crates.io/crates/fhir-toolbox) |
 | [fhir-diff](https://github.com/octofhir/fhir-diff) | Classify breaking profile changes and export CI findings as SARIF. | [crates.io](https://crates.io/crates/fhir-diff) |
 | [maki](https://github.com/octofhir/maki) | Build, lint and format FHIR Shorthand projects. | — |
 | [inkgen](https://github.com/octofhir/inkgen) | Generate TypeScript or Rust code from FHIR packages. | — |
@@ -94,6 +111,8 @@ To run the same checks offline in CI, use [`check-project`](https://github.com/o
 | [otter](https://github.com/octofhir/otter) | Embeddable TypeScript/JavaScript runtime on its own bytecode VM. | [![crates.io](https://img.shields.io/crates/v/otter-runtime.svg)](https://crates.io/crates/otter-runtime) |
 
 ## Test reports
+
+[Conformance and benchmarks](https://github.com/octofhir/.github/blob/main/reports/README.md)
 
 - [FHIRPath R5](https://github.com/octofhir/fhirpath-rs/blob/main/TEST_COVERAGE_OFFICIAL_R5.md) and
   [R6](https://github.com/octofhir/fhirpath-rs/blob/main/TEST_COVERAGE_OFFICIAL_R6.md) include the
