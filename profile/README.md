@@ -107,7 +107,6 @@ To run the same checks offline in CI, use [`check-project`](https://github.com/o
 | --- | --- | --- |
 | [capcheck](https://github.com/octofhir/capcheck) | Verify advertised server capabilities. | [crates.io](https://crates.io/crates/capcheck) |
 | [banshee](https://github.com/octofhir/banshee) | PostgreSQL parsing, migration checks, formatting and language services. Powers the SQL console. | [![crates.io](https://img.shields.io/crates/v/banshee.svg)](https://crates.io/crates/banshee) |
-| [Parenox](https://github.com/octofhir/parenox) | Check Clojure code and navigate namespaces with the CLI and language server. | [Preview for macOS ARM64 and Linux x86-64](https://github.com/octofhir/parenox/releases/tag/main-preview) |
 | [otter](https://github.com/octofhir/otter) | Embeddable TypeScript/JavaScript runtime on its own bytecode VM. | [![crates.io](https://img.shields.io/crates/v/otter-runtime.svg)](https://crates.io/crates/otter-runtime) |
 
 ## Test reports
